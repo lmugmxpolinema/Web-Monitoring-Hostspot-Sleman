@@ -29,9 +29,9 @@ pipeline {
             }
         }
 
-        stage('Install & Test (STB)') {
+        stage('Install & Test') {
             // ⬅️ TEST JALAN UNTUK SEMUA BRANCH (PR & main)
-            agent { label 'stb' }
+            agent { label 'controller' }
             steps {
                 unstash 'source'
                 sh """
@@ -48,8 +48,8 @@ pipeline {
             }
         }
 
-        stage('Package (STB)') {
-            agent { label 'stb' }
+        stage('Package') {
+            agent { label 'controller' }
             steps {
                 sh """
                     set -e
@@ -58,8 +58,7 @@ pipeline {
                         requirements.txt \\
                         scripts \\
                         static \\
-                        templates \\
-                        data \\
+                        templates \\           \
                         COLOR_LEGEND.md \\
                         COLOR_SYSTEM_DOCUMENTATION.md \\
                         QUICK_COLOR_REFERENCE.txt \\
